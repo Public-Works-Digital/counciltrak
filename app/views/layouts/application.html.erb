@@ -11,20 +11,38 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-sm">
+      <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+        <%= link_to "Counciltrak", root_path, class: "text-xl font-bold text-gray-900" %>
+        <div class="space-x-4">
+          <% if authenticated? %>
+            <% if Current.user&.admin? %>
+              <%= link_to "Admin", admin_root_path, class: "text-gray-600 hover:text-gray-900" %>
+            <% end %>
+            <%= button_to "Log Out", session_path, method: :delete, class: "text-gray-600 hover:text-gray-900" %>
+          <% else %>
+            <%= link_to "Log In", new_session_path, class: "text-gray-600 hover:text-gray-900" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto mt-8 px-5">
+      <% if notice %>
+        <div class="mb-4 p-4 bg-green-100 text-green-700 rounded"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="mb-4 p-4 bg-red-100 text-red-700 rounded"><%= alert %></div>
+      <% end %>
       <%= yield %>
     </main>
   </body>

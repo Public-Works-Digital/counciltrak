@@ -1,0 +1,22 @@
+jersey_city:
+  name: Jersey City
+  state: NJ
+  county: Hudson
+  website: https://www.jerseycitynj.gov
+  population: 292449
+  government_type: 0
+  council_size: 9
+  ward_count: 6
+  timezone: "Eastern Time (US & Canada)"
+  slug: jersey-city-nj
+
+hoboken:
+  name: Hoboken
+  state: NJ
+  county: Hudson
+  population: 60000
+  government_type: 1
+  council_size: 9
+  ward_count: 6
+  timezone: "Eastern Time (US & Canada)"
+  slug: hoboken-nj

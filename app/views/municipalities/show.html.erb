@@ -1,0 +1,61 @@
+<div class="w-full">
+  <div class="mb-4">
+    <%= link_to "&larr; All Municipalities".html_safe, municipalities_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6 mb-6">
+    <h1 class="text-3xl font-bold"><%= @municipality.name %>, <%= @municipality.state %></h1>
+
+    <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+      <% if @municipality.county.present? %>
+        <div>
+          <span class="text-gray-500">County</span>
+          <p class="font-medium"><%= @municipality.county %></p>
+        </div>
+      <% end %>
+      <% if @municipality.population.present? %>
+        <div>
+          <span class="text-gray-500">Population</span>
+          <p class="font-medium"><%= number_with_delimiter(@municipality.population) %></p>
+        </div>
+      <% end %>
+      <% if @municipality.government_type.present? %>
+        <div>
+          <span class="text-gray-500">Government</span>
+          <p class="font-medium"><%= @municipality.government_type.titleize %></p>
+        </div>
+      <% end %>
+      <% if @municipality.website.present? %>
+        <div>
+          <span class="text-gray-500">Website</span>
+          <p><%= link_to "Visit", @municipality.website, target: "_blank", class: "text-blue-600 hover:text-blue-800" %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <h2 class="text-2xl font-bold mb-4">Council Members</h2>
+
+  <% if @council_members.any? %>
+    <div class="grid gap-4 md:grid-cols-2">
+      <% @council_members.each do |member| %>
+        <%= link_to municipality_council_member_path(@municipality, member), class: "block bg-white rounded-lg shadow p-4 hover:shadow-md transition-shadow" do %>
+          <h3 class="text-lg font-semibold text-blue-600"><%= member.full_name %></h3>
+          <p class="text-gray-600">
+            <%= member.title&.titleize %>
+            <% if member.ward? && member.ward.present? %>
+              — Ward <%= member.ward %>
+            <% elsif member.at_large? %>
+              — At-Large
+            <% end %>
+          </p>
+          <% if member.party.present? %>
+            <span class="inline-block mt-1 text-xs bg-gray-100 rounded px-2 py-1"><%= member.party.titleize %></span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-500 text-center py-8">No active council members listed.</p>
+  <% end %>
+</div>

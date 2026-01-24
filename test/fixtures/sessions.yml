@@ -1,0 +1,5 @@
+admin_session:
+  user: admin
+
+regular_session:
+  user: regular

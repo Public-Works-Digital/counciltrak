@@ -1,0 +1,55 @@
+<div class="mb-6">
+  <%= link_to "&larr; Back to #{@municipality.name}".html_safe, admin_municipality_path(@municipality), class: "text-blue-600 hover:text-blue-800" %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+  <div class="flex justify-between items-start">
+    <h1 class="text-2xl font-bold"><%= @council_member.full_name %></h1>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_admin_municipality_council_member_path(@municipality, @council_member), class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+      <%= button_to "Delete", admin_municipality_council_member_path(@municipality, @council_member), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" %>
+    </div>
+  </div>
+
+  <dl class="mt-4 grid grid-cols-2 gap-4">
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Title</dt>
+      <dd><%= @council_member.title&.titleize || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Seat Type</dt>
+      <dd><%= @council_member.seat_type&.titleize || "—" %><%= " - #{@council_member.ward}" if @council_member.ward.present? %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Party</dt>
+      <dd><%= @council_member.party&.titleize || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Active</dt>
+      <dd><%= @council_member.active? ? "Yes" : "No" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Email</dt>
+      <dd><%= @council_member.email || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Phone</dt>
+      <dd><%= @council_member.phone || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Term Start</dt>
+      <dd><%= @council_member.term_start || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Term End</dt>
+      <dd><%= @council_member.term_end || "—" %></dd>
+    </div>
+  </dl>
+
+  <% if @council_member.bio.present? %>
+    <div class="mt-4">
+      <dt class="text-sm font-medium text-gray-500">Bio</dt>
+      <dd class="mt-1"><%= simple_format(@council_member.bio) %></dd>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,31 @@
+brooks:
+  municipality: jersey_city
+  first_name: Joel
+  last_name: Brooks
+  title: 2
+  seat_type: 1
+  party: 0
+  active: true
+  term_start: "2025-07-01"
+  slug: joel-brooks
+
+ward_a:
+  municipality: jersey_city
+  first_name: Denise
+  last_name: Ridley
+  title: 0
+  seat_type: 0
+  ward: A
+  party: 0
+  active: true
+  slug: denise-ridley
+
+inactive_member:
+  municipality: jersey_city
+  first_name: Former
+  last_name: Member
+  title: 0
+  seat_type: 1
+  party: 0
+  active: false
+  slug: former-member

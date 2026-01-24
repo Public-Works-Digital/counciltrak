@@ -1,0 +1,88 @@
+<%= form_with(model: [:admin, @municipality, council_member], class: "space-y-4") do |form| %>
+  <% if council_member.errors.any? %>
+    <div class="bg-red-100 text-red-700 p-4 rounded">
+      <h2 class="font-bold"><%= pluralize(council_member.errors.count, "error") %> prevented saving:</h2>
+      <ul class="list-disc list-inside mt-2">
+        <% council_member.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= form.label :first_name, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :first_name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :last_name, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :last_name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :suffix, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :suffix, placeholder: "Jr., Sr., III", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :title, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :title, CouncilMember.titles.keys.map { |k| [k.titleize, k] }, { include_blank: "Select..." }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :seat_type, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :seat_type, CouncilMember.seat_types.keys.map { |k| [k.titleize, k] }, { include_blank: "Select..." }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :ward, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :ward, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :party, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :party, CouncilMember.parties.keys.map { |k| [k.titleize, k] }, { include_blank: "Select..." }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :email, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.email_field :email, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :phone, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.telephone_field :phone, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :term_start, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.date_field :term_start, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :term_end, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.date_field :term_end, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :active, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.check_box :active, class: "mt-1 rounded border-gray-300" %>
+    </div>
+
+    <div>
+      <%= form.label :photo_url, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.url_field :photo_url, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :bio, class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_area :bio, rows: 4, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+
+  <div class="pt-4">
+    <%= form.submit class: "bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 cursor-pointer" %>
+  </div>
+<% end %>

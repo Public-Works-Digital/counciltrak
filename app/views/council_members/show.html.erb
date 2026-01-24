@@ -1,0 +1,63 @@
+<div class="w-full">
+  <div class="mb-4">
+    <%= link_to "&larr; #{@municipality.name}".html_safe, municipality_path(@municipality), class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6">
+    <h1 class="text-3xl font-bold"><%= @council_member.full_name %></h1>
+    <p class="text-lg text-gray-600 mt-1">
+      <%= @council_member.title&.titleize %> — <%= @municipality.name %>, <%= @municipality.state %>
+    </p>
+
+    <div class="mt-6 grid grid-cols-2 gap-4">
+      <% if @council_member.seat_type.present? %>
+        <div>
+          <span class="text-sm text-gray-500">Seat</span>
+          <p class="font-medium">
+            <%= @council_member.seat_type.titleize %>
+            <%= "— Ward #{@council_member.ward}" if @council_member.ward.present? %>
+          </p>
+        </div>
+      <% end %>
+
+      <% if @council_member.party.present? %>
+        <div>
+          <span class="text-sm text-gray-500">Party</span>
+          <p class="font-medium"><%= @council_member.party.titleize %></p>
+        </div>
+      <% end %>
+
+      <% if @council_member.email.present? %>
+        <div>
+          <span class="text-sm text-gray-500">Email</span>
+          <p><%= mail_to @council_member.email, class: "text-blue-600 hover:text-blue-800" %></p>
+        </div>
+      <% end %>
+
+      <% if @council_member.phone.present? %>
+        <div>
+          <span class="text-sm text-gray-500">Phone</span>
+          <p><%= @council_member.phone %></p>
+        </div>
+      <% end %>
+
+      <% if @council_member.term_start.present? || @council_member.term_end.present? %>
+        <div>
+          <span class="text-sm text-gray-500">Term</span>
+          <p class="font-medium">
+            <%= @council_member.term_start&.strftime("%B %Y") || "?" %>
+            —
+            <%= @council_member.term_end&.strftime("%B %Y") || "Present" %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @council_member.bio.present? %>
+      <div class="mt-6 border-t pt-4">
+        <h2 class="text-lg font-semibold mb-2">About</h2>
+        <div class="text-gray-700 prose"><%= simple_format(@council_member.bio) %></div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="mb-6">
+  <%= link_to "&larr; Back to Municipalities".html_safe, admin_municipalities_path, class: "text-blue-600 hover:text-blue-800" %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+  <div class="flex justify-between items-start">
+    <h1 class="text-2xl font-bold"><%= @municipality.name %>, <%= @municipality.state %></h1>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_admin_municipality_path(@municipality), class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+      <%= button_to "Delete", admin_municipality_path(@municipality), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" %>
+    </div>
+  </div>
+
+  <dl class="mt-4 grid grid-cols-2 gap-4">
+    <div>
+      <dt class="text-sm font-medium text-gray-500">County</dt>
+      <dd><%= @municipality.county || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Website</dt>
+      <dd><%= @municipality.website ? link_to(@municipality.website, @municipality.website, target: "_blank", class: "text-blue-600") : "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Population</dt>
+      <dd><%= number_with_delimiter(@municipality.population) || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Government Type</dt>
+      <dd><%= @municipality.government_type&.titleize || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Council Size</dt>
+      <dd><%= @municipality.council_size || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Ward Count</dt>
+      <dd><%= @municipality.ward_count || "—" %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Timezone</dt>
+      <dd><%= @municipality.timezone %></dd>
+    </div>
+    <div>
+      <dt class="text-sm font-medium text-gray-500">Slug</dt>
+      <dd><code><%= @municipality.slug %></code></dd>
+    </div>
+  </dl>
+</div>
+
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-xl font-bold">Council Members</h2>
+  <%= link_to "Add Council Member", new_admin_municipality_council_member_path(@municipality), class: "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Seat</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Party</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Active</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      <% @municipality.council_members.ordered.each do |member| %>
+        <tr>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <%= link_to member.full_name, admin_municipality_council_member_path(@municipality, member), class: "text-blue-600 hover:text-blue-800" %>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap"><%= member.title&.titleize %></td>
+          <td class="px-6 py-4 whitespace-nowrap"><%= member.seat_type&.titleize %><%= " - #{member.ward}" if member.ward? && member.ward.present? %></td>
+          <td class="px-6 py-4 whitespace-nowrap"><%= member.party&.titleize %></td>
+          <td class="px-6 py-4 whitespace-nowrap"><%= member.active? ? "Yes" : "No" %></td>
+          <td class="px-6 py-4 whitespace-nowrap space-x-2">
+            <%= link_to "Edit", edit_admin_municipality_council_member_path(@municipality, member), class: "text-indigo-600 hover:text-indigo-800" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

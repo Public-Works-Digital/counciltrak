@@ -1,0 +1,4 @@
+regular_follows_jc:
+  user: regular
+  municipality: jersey_city
+  notifications_enabled: true

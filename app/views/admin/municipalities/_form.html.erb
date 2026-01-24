@@ -1,0 +1,63 @@
+<%= form_with(model: [:admin, municipality], class: "space-y-4") do |form| %>
+  <% if municipality.errors.any? %>
+    <div class="bg-red-100 text-red-700 p-4 rounded">
+      <h2 class="font-bold"><%= pluralize(municipality.errors.count, "error") %> prevented saving:</h2>
+      <ul class="list-disc list-inside mt-2">
+        <% municipality.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :state, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :state, maxlength: 2, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :county, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :county, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :website, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.url_field :website, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :population, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.number_field :population, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :government_type, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.select :government_type, Municipality.government_types.keys.map { |k| [k.titleize, k] }, { include_blank: "Select..." }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :council_size, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.number_field :council_size, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :ward_count, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.number_field :ward_count, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= form.label :timezone, class: "block text-sm font-medium text-gray-700" %>
+      <%= form.time_zone_select :timezone, nil, { default: "Eastern Time (US & Canada)" }, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div class="pt-4">
+    <%= form.submit class: "bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 cursor-pointer" %>
+  </div>
+<% end %>
